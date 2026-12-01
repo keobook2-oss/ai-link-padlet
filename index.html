@@ -29,10 +29,16 @@
           <span class="sync-text">연결 중...</span>
         </div>
 
-        <div class="theme-switcher" role="group" aria-label="배경 테마">
-          <button type="button" class="theme-btn active" data-theme-btn="dots" title="도트 그리드">도트</button>
-          <button type="button" class="theme-btn" data-theme-btn="warm" title="따뜻한 코르크">코르크</button>
-          <button type="button" class="theme-btn" data-theme-btn="dark" title="다크 모드">다크</button>
+        <div class="theme-switcher" role="group" aria-label="보드 배경 색상">
+          <span class="theme-label">배경</span>
+          <button type="button" class="theme-dot active" data-theme-btn="dots" style="--dot: #f4f6fb;" title="화이트 도트 (무채색)"></button>
+          <button type="button" class="theme-dot" data-theme-btn="mono-gray" style="--dot: #e5e7eb;" title="소프트 그레이 (무채색)"></button>
+          <button type="button" class="theme-dot" data-theme-btn="dark" style="--dot: #1e293b;" title="차콜 다크 (무채색)"></button>
+          <button type="button" class="theme-dot" data-theme-btn="warm" style="--dot: #f5efe6;" title="파스텔 크림"></button>
+          <button type="button" class="theme-dot" data-theme-btn="pastel-mint" style="--dot: #dcfce7;" title="파스텔 민트"></button>
+          <button type="button" class="theme-dot" data-theme-btn="pastel-sky" style="--dot: #dbeafe;" title="파스텔 스카이"></button>
+          <button type="button" class="theme-dot" data-theme-btn="pastel-lavender" style="--dot: #ede9fe;" title="파스텔 라벤더"></button>
+          <button type="button" class="theme-dot" data-theme-btn="pastel-peach" style="--dot: #ffe4e6;" title="파스텔 피치"></button>
         </div>
 
         <button type="button" class="btn btn-primary" id="openAddModalBtn">
@@ -59,6 +65,7 @@
         <button type="button" class="pill" data-category="수업 업무">수업 업무</button>
         <button type="button" class="pill" data-category="행정 업무">행정 업무</button>
         <button type="button" class="pill" data-category="사적 업무">사적 업무</button>
+        <button type="button" class="pill" data-category="AI tool">AI tool</button>
         <button type="button" class="pill" data-category="기타">기타</button>
       </div>
 
@@ -169,6 +176,7 @@
               <option value="수업 업무">수업 업무</option>
               <option value="행정 업무">행정 업무</option>
               <option value="사적 업무">사적 업무</option>
+              <option value="AI tool">AI tool</option>
               <option value="기타">기타</option>
             </select>
           </div>
@@ -202,12 +210,15 @@
           <div class="form-group">
             <label>카드 색상</label>
             <div class="color-picker" id="colorPicker">
-              <button type="button" class="color-swatch selected" data-color="white" style="--swatch: #ffffff;" title="화이트"></button>
-              <button type="button" class="color-swatch" data-color="yellow" style="--swatch: #fef3c7;" title="옐로우"></button>
-              <button type="button" class="color-swatch" data-color="mint" style="--swatch: #d1fae5;" title="민트"></button>
-              <button type="button" class="color-swatch" data-color="sky" style="--swatch: #dbeafe;" title="스카이"></button>
-              <button type="button" class="color-swatch" data-color="lavender" style="--swatch: #ede9fe;" title="라벤더"></button>
-              <button type="button" class="color-swatch" data-color="pink" style="--swatch: #fce7f3;" title="핑크"></button>
+              <button type="button" class="color-swatch selected" data-color="white" style="--swatch: #ffffff;" title="화이트 (무채색)"></button>
+              <button type="button" class="color-swatch" data-color="gray" style="--swatch: #e2e8f0;" title="소프트 그레이 (무채색)"></button>
+              <button type="button" class="color-swatch" data-color="charcoal" style="--swatch: #334155;" title="차콜 (무채색)"></button>
+              <button type="button" class="color-swatch" data-color="yellow" style="--swatch: #fef3c7;" title="파스텔 옐로우"></button>
+              <button type="button" class="color-swatch" data-color="peach" style="--swatch: #ffedd5;" title="파스텔 피치"></button>
+              <button type="button" class="color-swatch" data-color="mint" style="--swatch: #d1fae5;" title="파스텔 민트"></button>
+              <button type="button" class="color-swatch" data-color="sky" style="--swatch: #dbeafe;" title="파스텔 스카이"></button>
+              <button type="button" class="color-swatch" data-color="lavender" style="--swatch: #ede9fe;" title="파스텔 라벤더"></button>
+              <button type="button" class="color-swatch" data-color="pink" style="--swatch: #fce7f3;" title="파스텔 핑크"></button>
             </div>
           </div>
         </div>

@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, TABLE_NAME } from './config.js'
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const CATEGORIES = ['수업 업무', '행정 업무', '사적 업무', '기타'];
+const CATEGORIES = ['수업 업무', '행정 업무', '사적 업무', 'AI tool', '기타'];
 
 const state = {
   cards: [],
@@ -28,7 +28,7 @@ const els = {
   toolFilter: document.getElementById('toolFilter'),
   sortSelect: document.getElementById('sortSelect'),
   viewButtons: document.querySelectorAll('.view-btn'),
-  themeButtons: document.querySelectorAll('.theme-btn'),
+  themeButtons: document.querySelectorAll('[data-theme-btn]'),
   cardModal: document.getElementById('cardModal'),
   modalTitle: document.getElementById('modalTitle'),
   cardForm: document.getElementById('cardForm'),
