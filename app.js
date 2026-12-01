@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, TABLE_NAME } from './config.js'
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const CATEGORIES = ['웹/앱', '학습/교육', '이미지/디자인', '자동화/도구', '기타'];
+const CATEGORIES = ['수업 업무', '행정 업무', '사적 업무', '기타'];
 
 const state = {
   cards: [],
@@ -414,7 +414,7 @@ function openModal(card = null) {
     els.urlInput.value = card.url;
     els.titleInput.value = card.title;
     els.descInput.value = card.description || '';
-    els.categoryInput.value = card.category || '웹/앱';
+    els.categoryInput.value = card.category || '수업 업무';
     els.toolInput.value = card.ai_tool || 'Gemini';
     els.authorInput.value = card.author || '';
     els.pinnedInput.checked = Boolean(card.is_pinned);
