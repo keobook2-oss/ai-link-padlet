@@ -165,8 +165,9 @@ function createCardElement(card) {
   el.dataset.color = card.card_color || 'white';
   el.dataset.id = card.id;
 
-  const safeUrl = isSafeHttpUrl(card.url) ? card.url : '#';
-  const domain = getDomain(safeUrl);
+  const hasLink = Boolean(card.url && isSafeHttpUrl(card.url));
+  const safeUrl = hasLink ? card.url : '';
+  const domain = hasLink ? getDomain(safeUrl) : '';
   const isLiked = state.likedIds.has(card.id);
 
   el.innerHTML = `
@@ -192,14 +193,18 @@ function createCardElement(card) {
     <h3 class="card-title">${escapeHtml(card.title)}</h3>
     ${card.description ? `<p class="card-desc">${escapeHtml(card.description)}</p>` : ''}
 
-    <div class="link-preview">
-      <img class="link-favicon" src="${escapeHtml(getFaviconUrl(safeUrl))}" alt="" loading="lazy" onerror="this.style.display='none'" />
-      <a class="link-info" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-        <div class="link-domain">${escapeHtml(domain)} ↗</div>
-        <div class="link-url">${escapeHtml(safeUrl)}</div>
-      </a>
-      <button type="button" class="copy-link-btn" data-action="copy">복사</button>
-    </div>
+    ${
+      hasLink
+        ? `<div class="link-preview">
+            <img class="link-favicon" src="${escapeHtml(getFaviconUrl(safeUrl))}" alt="" loading="lazy" onerror="this.style.display='none'" />
+            <a class="link-info" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <div class="link-domain">${escapeHtml(domain)} ↗</div>
+              <div class="link-url">${escapeHtml(safeUrl)}</div>
+            </a>
+            <button type="button" class="copy-link-btn" data-action="copy">복사</button>
+          </div>`
+        : ''
+    }
 
     <div class="card-footer">
       <span>${card.author ? `${escapeHtml(card.author)} · ` : ''}${formatRelativeTime(card.created_at)}</span>
@@ -291,9 +296,10 @@ async function fetchCards() {
 async function saveCard(e) {
   e.preventDefault();
   const id = els.cardIdInput.value.trim();
-  const url = normalizeUrl(els.urlInput.value);
+  const rawUrl = els.urlInput.value.trim();
+  const url = rawUrl ? normalizeUrl(rawUrl) : '';
 
-  if (!isSafeHttpUrl(url)) {
+  if (rawUrl && !isSafeHttpUrl(url)) {
     showToast('올바른 http:// 또는 https:// 링크를 입력해주세요.');
     els.urlInput.focus();
     return;
@@ -411,7 +417,7 @@ function openModal(card = null) {
   if (card) {
     els.modalTitle.textContent = '링크 카드 수정';
     els.cardIdInput.value = card.id;
-    els.urlInput.value = card.url;
+    els.urlInput.value = card.url || '';
     els.titleInput.value = card.title;
     els.descInput.value = card.description || '';
     els.categoryInput.value = card.category || '수업 업무';
